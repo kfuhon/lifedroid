@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LifeDroid log records",
+  "description": "Each stream is stored as JSON Lines; every line validates against the stream's schema.",
+  "streams": {
+    "location": {
+      "description": "Location fixes of the device.",
+      "file": "location.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "lat",
+        "lon",
+        "provider"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude, WGS84. Unit: degrees."
+        },
+        "lon": {
+          "type": "number",
+          "description": "Longitude, WGS84. Unit: degrees."
+        },
+        "acc": {
+          "type": "number",
+          "description": "Horizontal accuracy radius (68% confidence). Unit: m."
+        },
+        "alt": {
+          "type": "number",
+          "description": "Altitude above the WGS84 ellipsoid. Unit: m."
+        },
+        "speed": {
+          "type": "number",
+          "description": "Ground speed. Unit: m/s."
+        },
+        "bearing": {
+          "type": "number",
+          "description": "Direction of travel, clockwise from true north. Unit: degrees."
+        },
+        "provider": {
+          "type": "string",
+          "description": "Location source.",
+          "enum": [
+            "gps",
+            "network",
+            "fused",
+            "passive"
+          ]
+        }
+      }
+    },
+    "battery": {
+      "description": "Battery level and charging state samples.",
+      "file": "battery.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "level",
+        "status",
+        "plug"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Charge level. Unit: %."
+        },
+        "status": {
+          "type": "string",
+          "description": "Charging status.",
+          "enum": [
+            "charging",
+            "discharging",
+            "full",
+            "not_charging",
+            "unknown"
+          ]
+        },
+        "plug": {
+          "type": "string",
+          "description": "Power source.",
+          "enum": [
+            "none",
+            "ac",
+            "usb",
+            "wireless",
+            "dock"
+          ]
+        },
+        "temp": {
+          "type": "number",
+          "description": "Battery temperature. Unit: °C."
+        },
+        "voltage": {
+          "type": "integer",
+          "description": "Battery voltage. Unit: mV."
+        },
+        "current": {
+          "type": "integer",
+          "description": "Instantaneous current; sign convention varies by device. Unit: µA."
+        },
+        "health": {
+          "type": "string",
+          "description": "Battery health.",
+          "enum": [
+            "good",
+            "overheat",
+            "dead",
+            "over_voltage",
+            "cold",
+            "failure",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "app_usage": {
+      "description": "Which apps were in the foreground. In sessions mode each record is one continuous foreground period, with `t` as its start; a session that spans midnight is stored in the file of the day it started. In events mode each record is one transition.",
+      "file": "app_usage.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "pkg"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "pkg": {
+          "type": "string",
+          "description": "Android package name, e.g. com.android.chrome."
+        },
+        "app": {
+          "type": "string",
+          "description": "Human-readable app name at the time of recording."
+        },
+        "end": {
+          "type": "string",
+          "description": "Sessions mode: end of the session, ISO 8601."
+        },
+        "dur": {
+          "type": "integer",
+          "description": "Sessions mode: duration of the session. Unit: s."
+        },
+        "event": {
+          "type": "string",
+          "description": "Events mode: the transition.",
+          "enum": [
+            "foreground",
+            "background"
+          ]
+        }
+      }
+    },
+    "screen": {
+      "description": "Screen and lock state changes. A screen_on without an unlock usually means the user glanced at the lock screen.",
+      "file": "screen.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "event"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "event": {
+          "type": "string",
+          "description": "What happened.",
+          "enum": [
+            "screen_on",
+            "screen_off",
+            "unlock"
+          ]
+        }
+      }
+    },
+    "network": {
+      "description": "Connectivity samples.",
+      "file": "network.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "type"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "type": {
+          "type": "string",
+          "description": "Active connection.",
+          "enum": [
+            "wifi",
+            "cellular",
+            "ethernet",
+            "vpn",
+            "bluetooth",
+            "other",
+            "none"
+          ]
+        },
+        "metered": {
+          "type": "boolean",
+          "description": "Whether the connection is metered."
+        },
+        "wifi": {
+          "type": "string",
+          "description": "Wi-Fi network name (SSID)."
+        },
+        "rssi": {
+          "type": "integer",
+          "description": "Wi-Fi signal strength. Unit: dBm."
+        },
+        "rx": {
+          "type": "integer",
+          "description": "Bytes received by the whole device since the previous sample. Unit: bytes."
+        },
+        "tx": {
+          "type": "integer",
+          "description": "Bytes sent by the whole device since the previous sample. Unit: bytes."
+        }
+      }
+    },
+    "steps": {
+      "description": "Steps counted by the device's step sensor during the period ending at `t`.",
+      "file": "steps.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "steps"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "steps": {
+          "type": "integer",
+          "description": "Steps since the previous record. Unit: steps."
+        },
+        "since": {
+          "type": "string",
+          "description": "Start of the counting period, ISO 8601."
+        }
+      }
+    },
+    "device": {
+      "description": "User-facing device modes.",
+      "file": "device.jsonl",
+      "type": "object",
+      "required": [
+        "t"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "ringer": {
+          "type": "string",
+          "description": "Ringer mode.",
+          "enum": [
+            "normal",
+            "vibrate",
+            "silent"
+          ]
+        },
+        "dnd": {
+          "type": "string",
+          "description": "Do-not-disturb filter.",
+          "enum": [
+            "off",
+            "priority",
+            "alarms",
+            "total_silence",
+            "unknown"
+          ]
+        },
+        "power_save": {
+          "type": "boolean",
+          "description": "Battery saver active."
+        },
+        "airplane": {
+          "type": "boolean",
+          "description": "Airplane mode on."
+        },
+        "headphones": {
+          "type": "boolean",
+          "description": "Wired or Bluetooth audio output connected."
+        },
+        "music": {
+          "type": "boolean",
+          "description": "Audio is playing."
+        },
+        "brightness": {
+          "type": "integer",
+          "description": "Screen brightness setting, 0–255."
+        },
+        "auto_brightness": {
+          "type": "boolean",
+          "description": "Adaptive brightness on."
+        }
+      }
+    },
+    "system": {
+      "description": "Slow-changing device resources.",
+      "file": "system.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "uptime"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "storage_free": {
+          "type": "integer",
+          "description": "Free internal storage. Unit: bytes."
+        },
+        "storage_total": {
+          "type": "integer",
+          "description": "Total internal storage. Unit: bytes."
+        },
+        "ram_avail": {
+          "type": "integer",
+          "description": "Available memory. Unit: bytes."
+        },
+        "ram_total": {
+          "type": "integer",
+          "description": "Total memory. Unit: bytes."
+        },
+        "uptime": {
+          "type": "integer",
+          "description": "Time since boot. Unit: s."
+        }
+      }
+    },
+    "notifications": {
+      "description": "Notifications posted (and optionally removed) on the device. Content fields are only present if enabled.",
+      "file": "notifications.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "event",
+        "pkg"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "event": {
+          "type": "string",
+          "description": "What happened.",
+          "enum": [
+            "posted",
+            "removed"
+          ]
+        },
+        "pkg": {
+          "type": "string",
+          "description": "Package name of the app that posted the notification."
+        },
+        "app": {
+          "type": "string",
+          "description": "Human-readable app name."
+        },
+        "category": {
+          "type": "string",
+          "description": "Android notification category, e.g. msg, email, call, event."
+        },
+        "title": {
+          "type": "string",
+          "description": "Notification title."
+        },
+        "text": {
+          "type": "string",
+          "description": "Notification text."
+        }
+      }
+    },
+    "lifedroid": {
+      "description": "Events of the logging app itself. Use these to explain gaps: data is missing between a `stop` and the next `start`, or for a collector after a `permission_missing` until it is resolved. After `motion_unavailable`, location is recorded at the moving interval all the time, because motion cannot be detected. `motion_error` means the location interval could not be changed, usually because the permission was revoked.",
+      "file": "lifedroid.jsonl",
+      "type": "object",
+      "required": [
+        "t",
+        "event"
+      ],
+      "properties": {
+        "t": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time of the observation in ISO 8601 with the device's UTC offset at that moment, e.g. 2026-12-01T08:15:30.123+09:00. Records in a file are in the order they were written, which is almost always chronological."
+        },
+        "event": {
+          "type": "string",
+          "description": "What happened.",
+          "enum": [
+            "start",
+            "stop",
+            "config_changed",
+            "permission_missing",
+            "collector_error",
+            "upload_ok",
+            "upload_failed",
+            "boot",
+            "time_zone_changed",
+            "motion_unavailable",
+            "motion_error"
+          ]
+        },
+        "collector": {
+          "type": "string",
+          "description": "Affected stream id."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Free-form detail, e.g. an error message."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+LifeDroid records your own phone's activity and uploads it to your Dropbox, so that an AI agent you give access to the folder can answer questions about your days.
+
+Ask your agent things like:
+• "How many times have I been to the gym this month?"
+• "Where did I park my car?"
+• "How much sleep am I probably getting this week?"
+• "Which apps send lots of notifications that I never respond to?"
+
+What it can record (each stream can be turned on or off):
+• Location, at a moving and a stationary interval
+• App usage sessions
+• Screen on, off and unlock
+• Battery level and charging
+• Network connection
+• Steps
+• Device modes such as ringer and do-not-disturb
+• Storage and memory
+• Notifications, with title and text
+
+How it works:
+• Logs are JSON Lines files, one per stream and day, with a daily summary and a README and JSON Schema that describe every field.
+• Uploads go to a LifeDroid folder in your own Dropbox on the schedule you choose: hourly, on Wi-Fi only, while charging, and more.
+• Every interval and field is configurable, with presets per stream, and the configuration can be exported and imported as JSON.
+• Ready-made prompts tell your agent where the logs are and how to use them, for example to write each day into your calendar.
+
+Privacy:
+• No server and no account besides Dropbox. LifeDroid has no analytics or advertising.
+• Data is stored on your phone and in your own Dropbox, and sent nowhere else.
+• Dropbox credentials are encrypted on the device.
+• LifeDroid shows a permanent notification while it records. It is meant for recording your own phone; do not use it to track other people.
+
+LifeDroid is open source under the Apache License 2.0.

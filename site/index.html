@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeDroid</title>
+<meta name="description" content="Securely share your smartphone tracking info (like location and notifications) with your AI agent.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+<main>
+<h1><img class="brand-logo" src="images/lifedroid-long.png" width="700" height="205" alt="LifeDroid"></h1>
+<p class="lead">Securely share your smartphone tracking info (like location and notifications) with your AI agent.</p>
+<p class="links"><a href="https://github.com/kfuhon/lifedroid/releases/latest">Download</a><a href="https://github.com/kfuhon/lifedroid">Source code</a><a href="privacy.html">Privacy policy</a></p>
+
+<p>LifeDroid is a customizable Android app that tracks location, app usage, screen, notifications, battery, network and device state, and uploads the data to your Dropbox so that your AI agent can access it. Any agent that has access to the LifeDroid Dropbox folder can then answer questions like:</p>
+<ul>
+<li>“How many times have I been to the gym this month?”</li>
+<li>“Where did I park my car?”</li>
+<li>“How much sleep am I probably getting this week?”</li>
+<li>“Which apps send lots of notifications that I never respond to?”</li>
+</ul>
+<p>No server or account is necessary besides Dropbox.</p>
+
+<img class="phone" src="images/home.png" alt="LifeDroid home screen: a recording switch, a Dropbox panel and the list of streams">
+
+<h2>Location</h2>
+<p>Location uses one configurable interval by default. Optional motion-based intervals switch between moving and stationary sampling using Android’s significant-motion sensor. Only the Coarse and Low power presets enable this automatically.</p>
+<img src="images/day-map.png" alt="One day of raw location fixes on a map, colored by time of day">
+<p class="caption">Map © OpenStreetMap contributors.</p>
+
+<h2>Your calendar, from your logs</h2>
+<p>With a “Write yesterday into my calendar” prompt, an agent turns each day’s logs into calendar events: sleep, commutes, work, meals, workouts and errands.</p>
+<img src="images/calendar.png" alt="A week of calendar events estimated from the logs">
+
+<h2>What it records</h2>
+<p>Each stream can be turned on or off, and every interval and field is a setting.</p>
+<table>
+<tr><td>location</td><td>Latitude, longitude, accuracy, altitude, speed, bearing</td></tr>
+<tr><td>app_usage</td><td>Foreground app sessions: app, start, end, duration</td></tr>
+<tr><td>screen</td><td>Screen on, off and unlocks</td></tr>
+<tr><td>battery</td><td>Level, charging state, power source, temperature</td></tr>
+<tr><td>network</td><td>Connection type, metered, Wi-Fi name and signal, traffic</td></tr>
+<tr><td>steps</td><td>Steps per interval from the step counter</td></tr>
+<tr><td>device</td><td>Ringer, do-not-disturb, battery saver, headphones, brightness</td></tr>
+<tr><td>system</td><td>Free storage, available memory, uptime</td></tr>
+<tr><td>notifications</td><td>Which app notified, with title and text</td></tr>
+</table>
+
+<h2>How it works</h2>
+<ul>
+<li>Logs are JSON Lines files, one per stream and day, with a daily Markdown summary and a README and JSON Schema that describe every field.</li>
+<li>Files are uploaded to a <code>LifeDroid</code> folder in your Dropbox on the schedule you choose: hourly, Wi-Fi only, while charging and more.</li>
+<li>Each stream has presets, and the whole configuration can be exported and imported as JSON.</li>
+<li>Ready-made prompts tell your agent where the logs are and how to use them.</li>
+</ul>
+
+<h2>Privacy</h2>
+<ul>
+<li>Data is stored on your phone and in your own Dropbox, and sent nowhere else.</li>
+<li>No analytics, no advertising, no LifeDroid server.</li>
+<li>Dropbox credentials are encrypted on the device with the Android Keystore.</li>
+<li>Nothing is recorded until you agree, and a permanent notification shows while recording.</li>
+</ul>
+
+<footer>
+<a href="https://github.com/kfuhon/lifedroid">GitHub</a><a href="privacy.html">Privacy policy</a><a href="https://github.com/kfuhon/lifedroid/blob/main/LICENSE">Apache License 2.0</a>
+</footer>
+</main>
+</body>
+</html>

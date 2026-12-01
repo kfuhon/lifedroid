@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- targetSdk 36 is deliberate until the app has been tested against the Android 17
+         behaviour changes; compileSdk already tracks the latest platform. -->
+    <issue id="OldTargetApi" severity="ignore" />
+</lint>

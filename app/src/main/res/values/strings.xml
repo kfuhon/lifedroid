@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">LifeDroid</string>
+    <string name="connecting_dropbox">Connecting Dropbox…</string>
+</resources>

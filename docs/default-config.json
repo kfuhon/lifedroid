@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "deviceName": "",
+  "collection": {
+    "enabled": false,
+    "exactAlarms": false,
+    "recordMetaEvents": true
+  },
+  "collectors": {
+    "location": {
+      "enabled": true,
+      "intervalSeconds": 120,
+      "motionBasedIntervals": false,
+      "stationaryIntervalSeconds": 1800,
+      "motionTimeoutSeconds": 180,
+      "accuracy": "balanced",
+      "minDistanceMeters": 0,
+      "coordinateDecimals": 5,
+      "includeAltitude": true,
+      "includeSpeed": true,
+      "includeBearing": false
+    },
+    "battery": {
+      "enabled": true,
+      "intervalSeconds": 900,
+      "onlyOnChange": false,
+      "includeTemperature": true,
+      "includeVoltage": false,
+      "includeCurrent": false,
+      "includeHealth": false
+    },
+    "appUsage": {
+      "enabled": true,
+      "intervalSeconds": 900,
+      "mode": "sessions",
+      "minSessionSeconds": 5,
+      "includeAppLabel": true,
+      "excludedPackages": [],
+      "excludeLaunchers": true
+    },
+    "screen": {
+      "enabled": true,
+      "includeUnlocks": true
+    },
+    "network": {
+      "enabled": true,
+      "intervalSeconds": 300,
+      "onlyOnChange": true,
+      "includeWifiName": false,
+      "includeSignal": false,
+      "includeTraffic": false
+    },
+    "steps": {
+      "enabled": true,
+      "intervalSeconds": 900,
+      "skipZero": true
+    },
+    "device": {
+      "enabled": true,
+      "intervalSeconds": 300,
+      "onlyOnChange": true,
+      "includeRinger": true,
+      "includeDoNotDisturb": true,
+      "includePowerSave": true,
+      "includeAirplaneMode": true,
+      "includeAudioOutput": true,
+      "includeBrightness": false
+    },
+    "system": {
+      "enabled": true,
+      "intervalSeconds": 21600,
+      "includeStorage": true,
+      "includeMemory": true
+    },
+    "notifications": {
+      "enabled": true,
+      "includeTitle": true,
+      "includeText": true,
+      "includeRemovals": true,
+      "skipOngoing": true,
+      "excludedPackages": []
+    }
+  },
+  "storage": {
+    "retentionDays": 30,
+    "maxUnuploadedDays": 0,
+    "timeZone": "device",
+    "dailySummary": true
+  },
+  "upload": {
+    "provider": "none",
+    "rootFolder": "LifeDroid",
+    "intervalMinutes": 60,
+    "requireUnmetered": false,
+    "requireCharging": false,
+    "requireBatteryNotLow": true,
+    "requireDeviceIdle": false,
+    "uploadReadme": true,
+    "dropboxAppKey": ""
+  }
+}
